@@ -16,11 +16,11 @@ module(
     bazel_compatibility = [">=9.3.0"],
 )
 
-bazel_dep(name = "rules_dart", version = "0.11.0")
+bazel_dep(name = "rules_dart", version = "0.12.0")
 bazel_dep(name = "rules_proto", version = "7.1.0")
 bazel_dep(name = "protobuf", version = "36.2")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
-bazel_dep(name = "bazel_lib", version = "3.7.2")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "package_metadata", version = "0.0.15")
 
 # Shared dev tooling: the commit policy, release notes and release workflows,
@@ -28,14 +28,14 @@ bazel_dep(name = "package_metadata", version = "0.0.15")
 bazel_dep(name = "overhead", version = "0.0.0", dev_dependency = True)
 git_override(
     module_name = "overhead",
-    commit = "e6dd524b68e16d7a4848db39656bed40d934a530",
+    commit = "4c2ba0bd47c93e4465e6647c3cef437f64f92d3c",
     remote = "https://github.com/aran/rules_dart.git",
     strip_prefix = "overhead",
 )
 
 # Dart toolchain (needed to compile protoc-gen-dart plugin)
 dart = use_extension("@rules_dart//dart:extensions.bzl", "dart")
-dart.toolchain(dart_version = "3.14.1")
+dart.toolchain(dart_version = "3.14.3")
 
 # Fetch protoc_plugin and all transitive dependencies from pub.dev
 pub = use_extension("@rules_dart//dart/pub:extensions.bzl", "pub")
