@@ -185,13 +185,11 @@ commit in `MODULE.bazel` and the matching `aran/rules_dart/...@<sha>` refs in
 **Hooks and current versions**:
 
 - `pre-commit/pre-commit-hooks` — general file checks
-- `keith/pre-commit-buildifier` — buildifier formatting/linting
-- `pre-commit/mirrors-prettier` — prettier formatting
 
 **Procedure**: Renovate (`:enablePreCommit` preset) bumps the hook `rev:`
-values in `.pre-commit-config.yaml`. The commit-message, yamlfmt and typos
-hooks run through overhead at the versions it pins (see Dev Tool Version
-Bumps).
+values in `.pre-commit-config.yaml`. The commit-message, buildifier,
+yamlfmt, typos and actionlint hooks run through overhead at the versions it
+pins (see Dev Tool Version Bumps).
 
 **Verification**: `bazel run @overhead//lint:prek -- run --all-files` passes.
 
