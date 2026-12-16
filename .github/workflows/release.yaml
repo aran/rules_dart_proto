@@ -12,13 +12,13 @@ permissions:
   actions: read # overhead-release.yaml declares it, for its optional CI check
 jobs:
   release:
-    uses: aran/rules_dart/.github/workflows/overhead-release.yaml@4c2ba0bd47c93e4465e6647c3cef437f64f92d3c
+    uses: aran/rules_dart/.github/workflows/overhead-release.yaml@a474f1a5f5e7c958deb432a5a5b5266b701a030f
     with:
       release_files: rules_dart_proto-*.tar.gz
       tag_name: ${{ github.ref_name }}
   publish:
     needs: release
-    uses: aran/rules_dart/.github/workflows/overhead-publish.yaml@4c2ba0bd47c93e4465e6647c3cef437f64f92d3c
+    uses: aran/rules_dart/.github/workflows/overhead-publish.yaml@a474f1a5f5e7c958deb432a5a5b5266b701a030f
     with:
       tag_name: ${{ github.ref_name }}
     secrets:
